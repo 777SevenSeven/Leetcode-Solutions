@@ -152,4 +152,5 @@ Distribuído sob a licença **MIT**. Veja [`LICENSE`](./LICENSE) para mais detal
 |  |
 | ------- |
 | [0181-employees-earning-more-than-their-managers](https://github.com/777SevenSeven/Leetcode-Solutions/tree/master/0181-employees-earning-more-than-their-managers) |
+| [0620-not-boring-movies](https://github.com/777SevenSeven/Leetcode-Solutions/tree/master/0620-not-boring-movies) |
 <!---LeetCode Topics End-->
