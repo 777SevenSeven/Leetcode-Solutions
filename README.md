@@ -145,3 +145,11 @@ docker exec -i leetcode-mysql mysql -uroot -psecret leetcode < LeetCode/SQL/Easy
 ## 📜 Licença
 
 Distribuído sob a licença **MIT**. Veja [`LICENSE`](./LICENSE) para mais detalhes.
+
+<!---LeetCode Topics Start-->
+# LeetCode Topics
+## Database
+|  |
+| ------- |
+| [0181-employees-earning-more-than-their-managers](https://github.com/777SevenSeven/Leetcode-Solutions/tree/master/0181-employees-earning-more-than-their-managers) |
+<!---LeetCode Topics End-->
