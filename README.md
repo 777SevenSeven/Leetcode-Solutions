@@ -157,4 +157,5 @@ Distribuído sob a licença **MIT**. Veja [`LICENSE`](./LICENSE) para mais detal
 | [0608-tree-node](https://github.com/777SevenSeven/Leetcode-Solutions/tree/master/0608-tree-node) |
 | [0620-not-boring-movies](https://github.com/777SevenSeven/Leetcode-Solutions/tree/master/0620-not-boring-movies) |
 | [1141-user-activity-for-the-past-30-days-i](https://github.com/777SevenSeven/Leetcode-Solutions/tree/master/1141-user-activity-for-the-past-30-days-i) |
+| [1341-movie-rating](https://github.com/777SevenSeven/Leetcode-Solutions/tree/master/1341-movie-rating) |
 <!---LeetCode Topics End-->
