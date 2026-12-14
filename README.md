@@ -160,4 +160,12 @@ Distribuído sob a licença **MIT**. Veja [`LICENSE`](./LICENSE) para mais detal
 | [0620-not-boring-movies](https://github.com/777SevenSeven/Leetcode-Solutions/tree/master/0620-not-boring-movies) |
 | [1141-user-activity-for-the-past-30-days-i](https://github.com/777SevenSeven/Leetcode-Solutions/tree/master/1141-user-activity-for-the-past-30-days-i) |
 | [1341-movie-rating](https://github.com/777SevenSeven/Leetcode-Solutions/tree/master/1341-movie-rating) |
+## Array
+|  |
+| ------- |
+| [1502-can-make-arithmetic-progression-from-sequence](https://github.com/777SevenSeven/Leetcode-Solutions/tree/master/1502-can-make-arithmetic-progression-from-sequence) |
+## Sorting
+|  |
+| ------- |
+| [1502-can-make-arithmetic-progression-from-sequence](https://github.com/777SevenSeven/Leetcode-Solutions/tree/master/1502-can-make-arithmetic-progression-from-sequence) |
 <!---LeetCode Topics End-->
