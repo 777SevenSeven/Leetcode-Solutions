@@ -4,6 +4,8 @@
 
 Portfólio técnico público com **70 soluções aceitas** no [LeetCode](https://leetcode.com), organizadas por **linguagem** e **dificuldade**, com metadados em `metadata/solutions.json`.
 
+<p align="center"><img src="assets/banner.png" alt="LeetCode Solutions — 70 soluções aceitas, SQL 50 completo, Pandas e C++" width="100%"></p>
+
 ---
 
 ## 🏆 Conquistas no LeetCode
@@ -91,9 +93,13 @@ Portfólio técnico público com **70 soluções aceitas** no [LeetCode](https:/
 
 ## ⭐ Soluções em Destaque
 
-- **[Department Top Three Salaries](https://leetcode.com/problems/department-top-three-salaries)** — Ranking com window function (`DENSE_RANK`) sobre partições — o fechamento do SQL 50 em Hard. → [`README`](LeetCode/SQL/Hard/0185-department-top-three-salaries/README.md)
-- **[Method Chaining](https://leetcode.com/problems/method-chaining)** — Method chaining em Pandas para evitar cópias intermediárias de DataFrame. → [`README`](LeetCode/Pandas/Easy/2891-method-chaining/README.md)
-- **[Can Make Arithmetic Progression From Sequence](https://leetcode.com/problems/can-make-arithmetic-progression-from-sequence)** — Ordenação + validação em uma passada em C++. → [`README`](LeetCode/CPP/Easy/1502-can-make-arithmetic-progression-from-sequence/README.md)
+Cinco walkthroughs técnicos — problema, abordagem, conceitos e complexidade — em [docs/featured-solutions.md](docs/featured-solutions.md) (em inglês):
+
+- **[Department Top Three Salaries](https://leetcode.com/problems/department-top-three-salaries)** — Hard · SQL — [walkthrough](docs/featured-solutions.md#1-department-top-three-salaries)
+- **[Immediate Food Delivery II](https://leetcode.com/problems/immediate-food-delivery-ii)** — Medium · SQL — [walkthrough](docs/featured-solutions.md#2-immediate-food-delivery-ii)
+- **[Tree Node](https://leetcode.com/problems/tree-node)** — Medium · SQL — [walkthrough](docs/featured-solutions.md#3-tree-node)
+- **[Method Chaining](https://leetcode.com/problems/method-chaining)** — Easy · Pandas — [walkthrough](docs/featured-solutions.md#4-method-chaining)
+- **[Can Make Arithmetic Progression From Sequence](https://leetcode.com/problems/can-make-arithmetic-progression-from-sequence)** — Easy · C++ — [walkthrough](docs/featured-solutions.md#5-can-make-arithmetic-progression-from-sequence)
 
 ---
 
@@ -196,7 +202,7 @@ Todas as soluções abaixo atingiram status **Accepted** no LeetCode.
 | `2888` | [Reshape Data: Concatenate](https://leetcode.com/problems/reshape-data-concatenate) | Easy | Pandas | `O(N)` | `O(N)` | [2888-reshape-data-concatenate.py](LeetCode/Pandas/Easy/2888-reshape-data-concatenate/2888-reshape-data-concatenate.py) | [README](LeetCode/Pandas/Easy/2888-reshape-data-concatenate/README.md) |
 | `2889` | [Reshape Data: Pivot](https://leetcode.com/problems/reshape-data-pivot) | Easy | Pandas | `O(N)` | `O(N)` | [2889-reshape-data-pivot.py](LeetCode/Pandas/Easy/2889-reshape-data-pivot/2889-reshape-data-pivot.py) | [README](LeetCode/Pandas/Easy/2889-reshape-data-pivot/README.md) |
 | `2890` | [Reshape Data: Melt](https://leetcode.com/problems/reshape-data-melt) | Easy | Pandas | `O(N)` | `O(N)` | [2890-reshape-data-melt.py](LeetCode/Pandas/Easy/2890-reshape-data-melt/2890-reshape-data-melt.py) | [README](LeetCode/Pandas/Easy/2890-reshape-data-melt/README.md) |
-| `2891` | [Method Chaining](https://leetcode.com/problems/method-chaining) | Easy | Pandas | `O(N)` | `O(N)` | [2891-method-chaining.py](LeetCode/Pandas/Easy/2891-method-chaining/2891-method-chaining.py) | [README](LeetCode/Pandas/Easy/2891-method-chaining/README.md) |
+| `2891` | [Method Chaining](https://leetcode.com/problems/method-chaining) | Easy | Pandas | `O(N log N)` | `O(N)` | [2891-method-chaining.py](LeetCode/Pandas/Easy/2891-method-chaining/2891-method-chaining.py) | [README](LeetCode/Pandas/Easy/2891-method-chaining/README.md) |
 
 </details>
 
@@ -218,13 +224,16 @@ Todas as soluções abaixo atingiram status **Accepted** no LeetCode.
 ```text
 LeetCode/<Language>/<Difficulty>/<NNNN-slug>/
 metadata/solutions.json
+assets/banner.png
 assets/charts/
 docs/catalog.md
+docs/featured-solutions.md
 docs/methodology.md
 docs/sql50.md
 scripts/generate_catalog.py
 scripts/generate_readmes.py
 scripts/generate_assets.py
+scripts/generate_banner.py
 scripts/generate_solution_readmes.py
 ```
 

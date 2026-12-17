@@ -105,7 +105,7 @@
 | `2888` | [Reshape Data: Concatenate](https://leetcode.com/problems/reshape-data-concatenate) | Pandas | `O(N)` | `O(N)` | [código](../LeetCode/Pandas/Easy/2888-reshape-data-concatenate/2888-reshape-data-concatenate.py) | [README](../LeetCode/Pandas/Easy/2888-reshape-data-concatenate/README.md) |
 | `2889` | [Reshape Data: Pivot](https://leetcode.com/problems/reshape-data-pivot) | Pandas | `O(N)` | `O(N)` | [código](../LeetCode/Pandas/Easy/2889-reshape-data-pivot/2889-reshape-data-pivot.py) | [README](../LeetCode/Pandas/Easy/2889-reshape-data-pivot/README.md) |
 | `2890` | [Reshape Data: Melt](https://leetcode.com/problems/reshape-data-melt) | Pandas | `O(N)` | `O(N)` | [código](../LeetCode/Pandas/Easy/2890-reshape-data-melt/2890-reshape-data-melt.py) | [README](../LeetCode/Pandas/Easy/2890-reshape-data-melt/README.md) |
-| `2891` | [Method Chaining](https://leetcode.com/problems/method-chaining) | Pandas | `O(N)` | `O(N)` | [código](../LeetCode/Pandas/Easy/2891-method-chaining/2891-method-chaining.py) | [README](../LeetCode/Pandas/Easy/2891-method-chaining/README.md) |
+| `2891` | [Method Chaining](https://leetcode.com/problems/method-chaining) | Pandas | `O(N log N)` | `O(N)` | [código](../LeetCode/Pandas/Easy/2891-method-chaining/2891-method-chaining.py) | [README](../LeetCode/Pandas/Easy/2891-method-chaining/README.md) |
 
 ## CPP (C++)
 

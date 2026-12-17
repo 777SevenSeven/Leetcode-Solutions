@@ -42,9 +42,7 @@
     "space_complexity": "O(N)",
     "approach": "`DENSE_RANK() OVER (ORDER BY score DESC)` assigns competition ranking without gaps; outer `ORDER BY score DESC` controls output order.",
     "solution_path": "LeetCode/SQL/Medium/0178-rank-scores/0178-rank-scores.sql",
-    "readme_path": "LeetCode/SQL/Medium/0178-rank-scores/README.md",
-    "time": "O(N log N)",
-    "space": "O(N)"
+    "readme_path": "LeetCode/SQL/Medium/0178-rank-scores/README.md"
   },
   {
     "id": "0180",
@@ -90,9 +88,7 @@
     "space_complexity": "O(N)",
     "approach": "Self-join `Employee e JOIN Employee m ON e.managerId = m.id`, keeping rows where `e.salary > m.salary`.",
     "solution_path": "LeetCode/SQL/Easy/0181-employees-earning-more-than-their-managers/0181-employees-earning-more-than-their-managers.sql",
-    "readme_path": "LeetCode/SQL/Easy/0181-employees-earning-more-than-their-managers/README.md",
-    "time": "O(N)",
-    "space": "O(N)"
+    "readme_path": "LeetCode/SQL/Easy/0181-employees-earning-more-than-their-managers/README.md"
   },
   {
     "id": "0185",
@@ -299,9 +295,7 @@
     "space_complexity": "O(N)",
     "approach": "`GROUP BY customer_number` with `HAVING COUNT(*)` equal to the max per-customer count from a grouped subquery.",
     "solution_path": "LeetCode/SQL/Easy/0586-customer-placing-the-largest-number-of-orders/0586-customer-placing-the-largest-number-of-orders.sql",
-    "readme_path": "LeetCode/SQL/Easy/0586-customer-placing-the-largest-number-of-orders/README.md",
-    "time": "O(N log N)",
-    "space": "O(N)"
+    "readme_path": "LeetCode/SQL/Easy/0586-customer-placing-the-largest-number-of-orders/README.md"
   },
   {
     "id": "0595",
@@ -392,9 +386,7 @@
     "space_complexity": "O(N)",
     "approach": "`CASE` returns `Root` when `p_id IS NULL`, `Inner` when the id appears in the set of parent ids, `Leaf` otherwise.",
     "solution_path": "LeetCode/SQL/Medium/0608-tree-node/0608-tree-node.sql",
-    "readme_path": "LeetCode/SQL/Medium/0608-tree-node/README.md",
-    "time": "O(N)",
-    "space": "O(N)"
+    "readme_path": "LeetCode/SQL/Medium/0608-tree-node/README.md"
   },
   {
     "id": "0610",
@@ -924,9 +916,7 @@
     "space_complexity": "O(1)",
     "approach": "Sort the array, then verify in one pass that every adjacent difference is equal.",
     "solution_path": "LeetCode/CPP/Easy/1502-can-make-arithmetic-progression-from-sequence/1502-can-make-arithmetic-progression-from-sequence.cpp",
-    "readme_path": "LeetCode/CPP/Easy/1502-can-make-arithmetic-progression-from-sequence/README.md",
-    "time": "O(N log N)",
-    "space": "O(1)"
+    "readme_path": "LeetCode/CPP/Easy/1502-can-make-arithmetic-progression-from-sequence/README.md"
   },
   {
     "id": "1517",
@@ -1582,7 +1572,7 @@
     ],
     "url": "https://leetcode.com/problems/method-chaining",
     "status": "Accepted",
-    "time_complexity": "O(N)",
+    "time_complexity": "O(N log N)",
     "space_complexity": "O(N)",
     "approach": "Single chained expression: filter `weight > 100`, `sort_values` descending, select `name`.",
     "solution_path": "LeetCode/Pandas/Easy/2891-method-chaining/2891-method-chaining.py",

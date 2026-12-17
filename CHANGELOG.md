@@ -17,3 +17,5 @@ Todas as mudanças notáveis neste catálogo são documentadas aqui.
 - Padronizados 20 READMEs de problema no formato curado (enunciado em Markdown, abordagem, complexidade e código embedado) via `scripts/generate_solution_readmes.py`.
 - Preenchidos abordagem, complexidade e categoria das soluções importadas em `metadata/solutions.json`.
 - Adicionados gráficos SVG gerados a partir dos metadados (`assets/charts/`, `scripts/generate_assets.py`).
+- Adicionado `docs/featured-solutions.md` com 5 walkthroughs técnicos e seção **Featured Solutions** apontando para eles.
+- Adicionados `assets/banner.png` e `assets/social-preview.png` gerados por `scripts/generate_banner.py`.

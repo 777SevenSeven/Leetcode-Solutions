@@ -25,23 +25,13 @@ LANGUAGE_FOLDERS = {
 }
 DIFFICULTY_ORDER = ["Easy", "Medium", "Hard", "Unknown"]
 FEATURED = [
-    "0185-department-top-three-salaries",
-    "2891-method-chaining",
-    "1502-can-make-arithmetic-progression-from-sequence",
+    ("0185-department-top-three-salaries", "1-department-top-three-salaries"),
+    ("1174-immediate-food-delivery-ii", "2-immediate-food-delivery-ii"),
+    ("0608-tree-node", "3-tree-node"),
+    ("2891-method-chaining", "4-method-chaining"),
+    ("1502-can-make-arithmetic-progression-from-sequence", "5-can-make-arithmetic-progression-from-sequence"),
 ]
-
-FEATURED_LABELS = {
-    "en": {
-        "0185-department-top-three-salaries": "Window-function ranking (`DENSE_RANK`) over partitions — the Hard SQL 50 capstone.",
-        "2891-method-chaining": "Pandas method chaining to avoid intermediate DataFrame copies.",
-        "1502-can-make-arithmetic-progression-from-sequence": "Sort + single-pass validation in C++.",
-    },
-    "pt": {
-        "0185-department-top-three-salaries": "Ranking com window function (`DENSE_RANK`) sobre partições — o fechamento do SQL 50 em Hard.",
-        "2891-method-chaining": "Method chaining em Pandas para evitar cópias intermediárias de DataFrame.",
-        "1502-can-make-arithmetic-progression-from-sequence": "Ordenação + validação em uma passada em C++.",
-    },
-}
+FEATURED_LANG_SHORT = {"MySQL": "SQL", "Pandas": "Pandas", "C++": "C++", "Python": "Python"}
 
 CONCEPTS = {
     "en": (
@@ -146,6 +136,8 @@ STR = {
         "languages_sep": "|:---|---:|---:|",
         "concepts": "## 🧩 Concepts Covered",
         "featured": "## ⭐ Featured Solutions",
+        "featured_intro": "Five technical walkthroughs — problem, approach, concepts and complexity — in [docs/featured-solutions.md](docs/featured-solutions.md):",
+        "banner_alt": "LeetCode Solutions — 70 accepted solutions, SQL 50 complete, Pandas and C++",
         "index": "## 📑 Solutions Index",
         "index_intro": "Every solution below reached **Accepted** status on LeetCode.",
         "structure": "## 📁 Folder Structure",
@@ -233,6 +225,8 @@ STR = {
         "languages_sep": "|:---|---:|---:|",
         "concepts": "## 🧩 Conceitos Cobertos",
         "featured": "## ⭐ Soluções em Destaque",
+        "featured_intro": "Cinco walkthroughs técnicos — problema, abordagem, conceitos e complexidade — em [docs/featured-solutions.md](docs/featured-solutions.md) (em inglês):",
+        "banner_alt": "LeetCode Solutions — 70 soluções aceitas, SQL 50 completo, Pandas e C++",
         "index": "## 📑 Índice de Soluções",
         "index_intro": "Todas as soluções abaixo atingiram status **Accepted** no LeetCode.",
         "structure": "## 📁 Estrutura de Pastas",
@@ -311,15 +305,19 @@ def index_block(entries: list[dict], t: dict) -> str:
     return "\n".join(lines)
 
 
-def featured_block(entries: list[dict], lang: str) -> str:
+def featured_block(entries: list[dict], t: dict) -> str:
     by_folder = {entry["folder"]: entry for entry in entries}
-    lines = []
-    for folder in FEATURED:
+    lines = [t["featured_intro"], ""]
+    for folder, anchor in FEATURED:
         entry = by_folder.get(folder)
         if not entry:
             continue
         title = entry.get("title") or entry.get("slug")
-        lines.append(f"- **[{title}]({entry.get('url')})** — {FEATURED_LABELS[lang][folder]} → [`{STR[lang]['docs_label']}`]({entry['readme_path']})")
+        meta = f"{entry.get('difficulty', '—')} · {FEATURED_LANG_SHORT.get(entry.get('language'), entry.get('language', '—'))}"
+        lines.append(
+            f"- **[{title}]({entry.get('url')})** — {meta} — "
+            f"[walkthrough](docs/featured-solutions.md#{anchor})"
+        )
     return "\n".join(lines)
 
 
@@ -402,6 +400,8 @@ def render(lang: str, entries: list[dict]) -> str:
 
 {t['intro'].format(total=total)}
 
+<p align="center"><img src="assets/banner.png" alt="{t['banner_alt']}" width="100%"></p>
+
 ---
 
 {t['achievements']}
@@ -463,7 +463,7 @@ def render(lang: str, entries: list[dict]) -> str:
 
 {t['featured']}
 
-{featured_block(entries, lang)}
+{featured_block(entries, t)}
 
 ---
 
@@ -479,13 +479,16 @@ def render(lang: str, entries: list[dict]) -> str:
 ```text
 LeetCode/<Language>/<Difficulty>/<NNNN-slug>/
 metadata/solutions.json
+assets/banner.png
 assets/charts/
 docs/catalog.md
+docs/featured-solutions.md
 docs/methodology.md
 docs/sql50.md
 scripts/generate_catalog.py
 scripts/generate_readmes.py
 scripts/generate_assets.py
+scripts/generate_banner.py
 scripts/generate_solution_readmes.py
 ```
 

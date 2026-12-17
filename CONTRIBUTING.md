@@ -16,6 +16,7 @@ Este é um catálogo pessoal de soluções aceitas no LeetCode. O foco é manter
 python scripts/generate_catalog.py
 python scripts/generate_readmes.py
 python scripts/generate_assets.py
+python scripts/generate_banner.py
 python scripts/generate_solution_readmes.py
 ```
 
