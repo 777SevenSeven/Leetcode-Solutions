@@ -2,21 +2,25 @@
 
 Repositório pessoal de resoluções de problemas da plataforma [LeetCode](https://leetcode.com).
 
+O índice completo e gerado está em [`../docs/catalog.md`](../docs/catalog.md). O plano **SQL 50** detalhado está em [`../docs/sql50.md`](../docs/sql50.md).
+
 ## 📊 Progresso
 
-- **Total Resolvido:** `49`
-- **Fáceis (Easy):** `32`
-- **Médias (Medium):** `16`
+- **Total Resolvido:** `69`
+- **Fáceis (Easy):** `50`
+- **Médias (Medium):** `18`
 - **Difíceis (Hard):** `1`
 
 ## 📂 Organização
 
-- 🗄️ **[SQL (MySQL)](./SQL/)**: 49 questões concluídas cobrindo o plano **LeetCode SQL 50**.
-  - [`Easy/`](./SQL/Easy/) (32 problemas)
-  - [`Medium/`](./SQL/Medium/) (16 problemas)
+- 🗄️ **[SQL (MySQL)](./SQL/)**: 53 questões, incluindo o plano **LeetCode SQL 50**.
+  - [`Easy/`](./SQL/Easy/) (34 problemas)
+  - [`Medium/`](./SQL/Medium/) (18 problemas)
   - [`Hard/`](./SQL/Hard/) (1 problema)
-- 🐍 **[Python](./Python/)**: Soluções em Python 3.
-- ☕ **[Java](./Java/)**: Soluções em Java.
+- 🐼 **[Pandas](./Pandas/)**: 15 questões em Pandas (Easy).
+- ⚙️ **[CPP](./CPP/)**: 1 questão em C++ (Easy).
+- 🐍 **Python**: reservado para futuras soluções em Python 3.
+- ☕ **Java**: reservado para futuras soluções em Java.
 
 ## 📚 Categorias do SQL 50
 

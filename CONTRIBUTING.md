@@ -1,0 +1,30 @@
+# Contribuição
+
+Este é um catálogo pessoal de soluções aceitas no LeetCode. O foco é manter o conteúdo consistente, navegável e verificável.
+
+## Como adicionar uma solução
+
+1. Crie a pasta em `LeetCode/<Linguagem>/<Dificuldade>/<NNNN-slug>/`.
+   - Linguagens atuais: `SQL`, `Pandas`, `Python`, `CPP`.
+   - Dificuldades: `Easy`, `Medium`, `Hard`.
+2. Adicione o arquivo de solução com o mesmo nome da pasta + extensão.
+3. Adicione um `README.md` na pasta com enunciado, link original, abordagem e complexidade.
+4. Registre a solução em `metadata/solutions.json`.
+5. Regenere o índice:
+
+```bash
+python scripts/generate_catalog.py
+```
+
+## Regras
+
+- Só entram soluções com status **Accepted** no LeetCode.
+- Não publique dados pessoais, tokens ou credenciais.
+- Mantenha `metadata/solutions.json` como fonte de verdade para o catálogo.
+- Não edite `docs/catalog.md` manualmente; ele é gerado.
+
+## Validação local
+
+```bash
+python scripts/generate_catalog.py --check
+```
