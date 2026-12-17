@@ -9,10 +9,11 @@ Plano de estudos de SQL concluído, cobrindo tópicos fundamentais de consultas 
 | **Select** | `5/5` | `██████████` 100% | ✅ Concluído |
 | **Basic Joins** | `9/9` | `██████████` 100% | ✅ Concluído |
 | **Basic Aggregate Functions** | `8/8` | `██████████` 100% | ✅ Concluído |
-| **Sorting and Grouping** | `6/6` | `██████████` 100% | ✅ Concluído |
+| **Sorting and Grouping** | `7/7` | `██████████` 100% | ✅ Concluído |
 | **Advanced Select and Joins** | `7/7` | `██████████` 100% | ✅ Concluído |
 | **Subqueries** | `7/7` | `██████████` 100% | ✅ Concluído |
 | **Advanced String Functions / Regex / Clause** | `7/7` | `██████████` 100% | ✅ Concluído |
+| **Total** | **50/50** | `██████████` 100% | ✅ Concluído |
 
 As soluções ficam em [`LeetCode/SQL/`](../LeetCode/SQL/), organizadas por dificuldade.
 

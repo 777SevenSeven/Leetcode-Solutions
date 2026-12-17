@@ -3,15 +3,13 @@
 - **Platform:** LeetCode
 - **Difficulty:** Easy
 - **Language:** Pandas
+- **Category:** Pandas
 - **Status:** Accepted
 - **Original Problem:** [https://leetcode.com/problems/select-data](https://leetcode.com/problems/select-data)
 
 ## Problem Statement
 
-<details>
-<summary>Ver enunciado completo</summary>
-
-<pre>
+```text
 DataFrame students
 +-------------+--------+
 | Column Name | Type   |
@@ -20,17 +18,15 @@ DataFrame students
 | name        | object |
 | age         | int    |
 +-------------+--------+
+```
 
-</pre>
+Write a solution to select the name and age of the student with `student_id = 101`.
 
-<p>Write a solution to select the name and age of the student with <code>student_id = 101</code>.</p>
+The result format is in the following example.
 
-<p>The result format is in the following example.</p>
-
-<p>&nbsp;</p>
-<pre>
-<strong>Example 1:
-Input:</strong>
+```text
+Example 1:
+Input:
 +------------+---------+-----+
 | student_id | name    | age |
 +------------+---------+-----+
@@ -39,13 +35,32 @@ Input:</strong>
 | 128        | Henry   | 6   |
 | 3          | Henry   | 11  |
 +------------+---------+-----+
-<strong>Output:</strong>
+Output:
 +---------+-----+
-| name    | age | 
+| name    | age |
 +---------+-----+
 | Ulysses | 13  |
 +---------+-----+
-<strong>Explanation:
-</strong>Student Ulysses has student_id = 101, we select the name and age.</pre>
+Explanation:
+Student Ulysses has student_id = 101, we select the name and age.
+```
 
-</details>
+## Approach & Key Insights
+
+Boolean filter `df[df['student_id'] == 101]` followed by column selection `['name', 'age']`.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(N)`
+- **Space Complexity:** `O(N)`
+
+## Solution
+
+The complete Python/Pandas solution is available in [`2880-select-data.py`](./2880-select-data.py).
+
+```python
+import pandas as pd
+
+def selectData(students: pd.DataFrame) -> pd.DataFrame:
+    return students[students["student_id"] == 101][["name", "age"]]
+```

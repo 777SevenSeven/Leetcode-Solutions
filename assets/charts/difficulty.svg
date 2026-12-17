@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="170" viewBox="0 0 680 170" role="img">
+<rect width="680" height="170" fill="#f6f8fa" rx="10" stroke="#d0d7de"/>
+<text x="170" y="42" text-anchor="end" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15">Easy (50)</text>
+<rect x="182" y="24" width="428" height="22" rx="5" fill="#eaeef2" stroke="#d0d7de"/>
+<rect x="182" y="24" width="428" height="22" rx="5" fill="#00b8a3"/>
+<text x="620" y="42" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">50</text>
+<text x="170" y="88" text-anchor="end" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15">Medium (19)</text>
+<rect x="182" y="70" width="428" height="22" rx="5" fill="#eaeef2" stroke="#d0d7de"/>
+<rect x="182" y="70" width="163" height="22" rx="5" fill="#ffc01e"/>
+<text x="355" y="88" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">19</text>
+<text x="170" y="134" text-anchor="end" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15">Hard (1)</text>
+<rect x="182" y="116" width="428" height="22" rx="5" fill="#eaeef2" stroke="#d0d7de"/>
+<rect x="182" y="116" width="9" height="22" rx="5" fill="#ff375f"/>
+<text x="201" y="134" fill="#1f2328" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="600">1</text>
+</svg>

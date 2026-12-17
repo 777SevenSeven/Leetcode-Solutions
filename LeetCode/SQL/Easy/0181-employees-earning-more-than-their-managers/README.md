@@ -2,18 +2,16 @@
 
 - **Platform:** LeetCode
 - **Difficulty:** Easy
-- **Language:** MySQL
+- **Language:** MySQL (SQL)
+- **Category:** Basic Joins
 - **Status:** Accepted
 - **Original Problem:** [https://leetcode.com/problems/employees-earning-more-than-their-managers](https://leetcode.com/problems/employees-earning-more-than-their-managers)
 
 ## Problem Statement
 
-<details>
-<summary>Ver enunciado completo</summary>
+Table: `Employee`
 
-<p>Table: <code>Employee</code></p>
-
-<pre>
+```text
 +-------------+---------+
 | Column Name | Type    |
 +-------------+---------+
@@ -24,21 +22,18 @@
 +-------------+---------+
 id is the primary key (column with unique values) for this table.
 Each row of this table indicates the ID of an employee, their name, salary, and the ID of their manager.
-</pre>
+```
 
-<p>&nbsp;</p>
+Write a solution to find the employees who earn more than their managers.
 
-<p>Write a solution&nbsp;to find the employees who earn more than their managers.</p>
+Return the result table in **any order**.
 
-<p>Return the result table in <strong>any order</strong>.</p>
+The result format is in the following example.
 
-<p>The result format is in the following example.</p>
+Example 1:
 
-<p>&nbsp;</p>
-<p><strong class="example">Example 1:</strong></p>
-
-<pre>
-<strong>Input:</strong> 
+```text
+Input:
 Employee table:
 +----+-------+--------+-----------+
 | id | name  | salary | managerId |
@@ -48,13 +43,33 @@ Employee table:
 | 3  | Sam   | 60000  | Null      |
 | 4  | Max   | 90000  | Null      |
 +----+-------+--------+-----------+
-<strong>Output:</strong> 
+Output:
 +----------+
 | Employee |
 +----------+
 | Joe      |
 +----------+
-<strong>Explanation:</strong> Joe is the only employee who earns more than his manager.
-</pre>
+Explanation: Joe is the only employee who earns more than his manager.
+```
 
-</details>
+## Approach & Key Insights
+
+Self-join `Employee e JOIN Employee m ON e.managerId = m.id`, keeping rows where `e.salary > m.salary`.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(N)`
+- **Space Complexity:** `O(N)`
+
+## Solution
+
+The complete SQL query solution is available in [`0181-employees-earning-more-than-their-managers.sql`](./0181-employees-earning-more-than-their-managers.sql).
+
+```sql
+# Write your MySQL query statement below
+SELECT e.name AS "Employee"
+FROM Employee e
+JOIN Employee m
+    ON e.managerId = m.id
+WHERE e.salary > m.salary;
+```

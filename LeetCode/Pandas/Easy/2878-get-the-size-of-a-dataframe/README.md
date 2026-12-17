@@ -3,16 +3,14 @@
 - **Platform:** LeetCode
 - **Difficulty:** Easy
 - **Language:** Pandas
+- **Category:** Pandas
 - **Status:** Accepted
 - **Original Problem:** [https://leetcode.com/problems/get-the-size-of-a-dataframe](https://leetcode.com/problems/get-the-size-of-a-dataframe)
 
 ## Problem Statement
 
-<details>
-<summary>Ver enunciado completo</summary>
-
-<pre>
-DataFrame <code>players:</code>
+```text
+DataFrame players:
 +-------------+--------+
 | Column Name | Type   |
 +-------------+--------+
@@ -22,22 +20,21 @@ DataFrame <code>players:</code>
 | position    | object |
 | ...         | ...    |
 +-------------+--------+
-</pre>
+```
 
-<p>Write a solution to calculate and display the <strong>number of rows and columns</strong> of <code>players</code>.</p>
+Write a solution to calculate and display the **number of rows and columns** of `players`.
 
-<p>Return the result as an array:</p>
+Return the result as an array:
 
-<p><code>[number of rows, number of columns]</code></p>
+`[number of rows, number of columns]`
 
-<p>The result format is in the following example.</p>
+The result format is in the following example.
 
-<p>&nbsp;</p>
-<p><strong class="example">Example 1:</strong></p>
+Example 1:
 
-<pre>
-<strong>Input:
-</strong>+-----------+----------+-----+-------------+--------------------+
+```text
+Input:
++-----------+----------+-----+-------------+--------------------+
 | player_id | name     | age | position    | team               |
 +-----------+----------+-----+-------------+--------------------+
 | 846       | Mason    | 21  | Forward     | RealMadrid         |
@@ -50,11 +47,29 @@ DataFrame <code>players:</code>
 | 247       | Thomas   | 27  | Striker     | ParisSaint-Germain |
 | 761       | Jack     | 33  | Midfielder  | ManchesterCity     |
 | 642       | Charlie  | 36  | Center-back | Arsenal            |
-+-----------+----------+-----+-------------+--------------------+<strong>
++-----------+----------+-----+-------------+--------------------+
 Output:
-</strong>[10, 5]
-<strong>Explanation:</strong>
+[10, 5]
+Explanation:
 This DataFrame contains 10 rows and 5 columns.
-</pre>
+```
 
-</details>
+## Approach & Key Insights
+
+Return `list(df.shape)` — the `(rows, columns)` tuple as a two-element list.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(N)`
+- **Space Complexity:** `O(N)`
+
+## Solution
+
+The complete Python/Pandas solution is available in [`2878-get-the-size-of-a-dataframe.py`](./2878-get-the-size-of-a-dataframe.py).
+
+```python
+import pandas as pd
+
+def getDataframeSize(players: pd.DataFrame) -> List[int]:
+    return list(players.shape)
+```

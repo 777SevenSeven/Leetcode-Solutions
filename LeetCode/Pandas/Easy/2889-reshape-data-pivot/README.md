@@ -3,16 +3,14 @@
 - **Platform:** LeetCode
 - **Difficulty:** Easy
 - **Language:** Pandas
+- **Category:** Pandas
 - **Status:** Accepted
 - **Original Problem:** [https://leetcode.com/problems/reshape-data-pivot](https://leetcode.com/problems/reshape-data-pivot)
 
 ## Problem Statement
 
-<details>
-<summary>Ver enunciado completo</summary>
-
-<pre>
-DataFrame <code>weather</code>
+```text
+DataFrame weather
 +-------------+--------+
 | Column Name | Type   |
 +-------------+--------+
@@ -20,16 +18,15 @@ DataFrame <code>weather</code>
 | month       | object |
 | temperature | int    |
 +-------------+--------+
-</pre>
+```
 
-<p>Write a solution to <strong>pivot</strong> the data so that each row represents temperatures for a specific month, and each city is a separate column.</p>
+Write a solution to **pivot** the data so that each row represents temperatures for a specific month, and each city is a separate column.
 
-<p>The result format is in the following example.</p>
+The result format is in the following example.
 
-<p>&nbsp;</p>
-<pre>
-<strong class="example">Example 1:</strong>
-<strong>Input:</strong>
+```text
+Example 1:
+Input:
 +--------------+----------+-------------+
 | city         | month    | temperature |
 +--------------+----------+-------------+
@@ -44,7 +41,7 @@ DataFrame <code>weather</code>
 | ElPaso       | April    | 2           |
 | ElPaso       | May      | 43          |
 +--------------+----------+-------------+
-<strong>Output:</strong><code>
+Output:
 +----------+--------+--------------+
 | month    | ElPaso | Jacksonville |
 +----------+--------+--------------+
@@ -53,8 +50,27 @@ DataFrame <code>weather</code>
 | January  | 20     | 13           |
 | March    | 26     | 38           |
 | May      | 43     | 34           |
-+----------+--------+--------------+</code>
-<strong>Explanation:
-</strong>The table is pivoted, each column represents a city, and each row represents a specific month.</pre>
++----------+--------+--------------+
+Explanation:
+The table is pivoted, each column represents a city, and each row represents a specific month.
+```
 
-</details>
+## Approach & Key Insights
+
+`df.pivot(index='month', columns='city', values='temperature')` reshapes long to wide.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(N)`
+- **Space Complexity:** `O(N)`
+
+## Solution
+
+The complete Python/Pandas solution is available in [`2889-reshape-data-pivot.py`](./2889-reshape-data-pivot.py).
+
+```python
+import pandas as pd
+
+def pivotTable(weather: pd.DataFrame) -> pd.DataFrame:
+    return weather.pivot(index="month", columns="city", values="temperature")
+```

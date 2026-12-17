@@ -15,6 +15,8 @@ Este é um catálogo pessoal de soluções aceitas no LeetCode. O foco é manter
 ```bash
 python scripts/generate_catalog.py
 python scripts/generate_readmes.py
+python scripts/generate_assets.py
+python scripts/generate_solution_readmes.py
 ```
 
 ## Regras
@@ -23,6 +25,7 @@ python scripts/generate_readmes.py
 - Não publique dados pessoais, tokens ou credenciais.
 - Mantenha `metadata/solutions.json` como fonte de verdade para o catálogo.
 - Não edite `docs/catalog.md`, `README.md` ou `README.pt-BR.md` manualmente; eles são gerados.
+- READMEs de problema seguem o template curado (enunciado, abordagem, complexidade, solução). `scripts/generate_solution_readmes.py` só reescreve os que ainda estão no formato bruto do LeetHub.
 
 ## Validação local
 

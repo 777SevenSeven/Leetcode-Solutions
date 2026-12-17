@@ -3,15 +3,13 @@
 - **Platform:** LeetCode
 - **Difficulty:** Easy
 - **Language:** Pandas
+- **Category:** Pandas
 - **Status:** Accepted
 - **Original Problem:** [https://leetcode.com/problems/drop-missing-data](https://leetcode.com/problems/drop-missing-data)
 
 ## Problem Statement
 
-<details>
-<summary>Ver enunciado completo</summary>
-
-<pre>
+```text
 DataFrame students
 +-------------+--------+
 | Column Name | Type   |
@@ -20,20 +18,19 @@ DataFrame students
 | name        | object |
 | age         | int    |
 +-------------+--------+
-</pre>
+```
 
-<p>There are some rows having missing values in the <code>name</code> column.</p>
+There are some rows having missing values in the `name` column.
 
-<p>Write a solution to remove the rows with missing values.</p>
+Write a solution to remove the rows with missing values.
 
-<p>The result format is in the following example.</p>
+The result format is in the following example.
 
-<p>&nbsp;</p>
-<p><strong class="example">Example 1:</strong></p>
+Example 1:
 
-<pre>
-<strong>Input:
-</strong>+------------+---------+-----+
+```text
+Input:
++------------+---------+-----+
 | student_id | name    | age |
 +------------+---------+-----+
 | 32         | Piper   | 5   |
@@ -41,15 +38,34 @@ DataFrame students
 | 779        | Georgia | 20  |
 | 849        | Willow  | 14  |
 +------------+---------+-----+
-<strong>Output:
-</strong>+------------+---------+-----+
+Output:
++------------+---------+-----+
 | student_id | name    | age |
 +------------+---------+-----+
 | 32         | Piper   | 5   |
-| 779        | Georgia | 20  | 
-| 849        | Willow  | 14  | 
+| 779        | Georgia | 20  |
+| 849        | Willow  | 14  |
 +------------+---------+-----+
-<strong>Explanation:</strong> 
-Student with id 217 havs empty value in the name column, so it will be removed.</pre>
+Explanation:
+Student with id 217 havs empty value in the name column, so it will be removed.
+```
 
-</details>
+## Approach & Key Insights
+
+`df.dropna(subset=['name'])` removes rows where `name` is missing.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(N)`
+- **Space Complexity:** `O(N)`
+
+## Solution
+
+The complete Python/Pandas solution is available in [`2883-drop-missing-data.py`](./2883-drop-missing-data.py).
+
+```python
+import pandas as pd
+
+def dropMissingData(students: pd.DataFrame) -> pd.DataFrame:
+    return students.dropna(subset=['name'])
+```

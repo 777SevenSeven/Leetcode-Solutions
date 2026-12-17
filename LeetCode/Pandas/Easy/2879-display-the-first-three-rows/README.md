@@ -3,16 +3,14 @@
 - **Platform:** LeetCode
 - **Difficulty:** Easy
 - **Language:** Pandas
+- **Category:** Pandas
 - **Status:** Accepted
 - **Original Problem:** [https://leetcode.com/problems/display-the-first-three-rows](https://leetcode.com/problems/display-the-first-three-rows)
 
 ## Problem Statement
 
-<details>
-<summary>Ver enunciado completo</summary>
-
-<pre>
-DataFrame: <code>employees</code>
+```text
+DataFrame: employees
 +-------------+--------+
 | Column Name | Type   |
 +-------------+--------+
@@ -21,16 +19,15 @@ DataFrame: <code>employees</code>
 | department  | object |
 | salary      | int    |
 +-------------+--------+
-</pre>
+```
 
-<p>Write a solution to display the <strong>first <code>3</code> </strong>rows<strong> </strong>of this DataFrame.</p>
+Write a solution to display the **first `3` **rows** **of this DataFrame.
 
-<p>&nbsp;</p>
-<p><strong class="example">Example 1:</strong></p>
+Example 1:
 
-<pre>
-<strong>Input:
-</strong>DataFrame employees
+```text
+Input:
+DataFrame employees
 +-------------+-----------+-----------------------+--------+
 | employee_id | name      | department            | salary |
 +-------------+-----------+-----------------------+--------+
@@ -41,7 +38,7 @@ DataFrame: <code>employees</code>
 | 49          | Jonathan  | HumanResources        | 23793  |
 | 43          | Khaled    | Administration        | 40454  |
 +-------------+-----------+-----------------------+--------+
-<strong>Output:</strong>
+Output:
 +-------------+---------+-------------+--------+
 | employee_id | name    | department  | salary |
 +-------------+---------+-------------+--------+
@@ -49,7 +46,26 @@ DataFrame: <code>employees</code>
 | 90          | Alice   | Sales       | 11096  |
 | 9           | Tatiana | Engineering | 33805  |
 +-------------+---------+-------------+--------+
-<strong>Explanation:</strong> 
-Only the first 3 rows are displayed.</pre>
+Explanation:
+Only the first 3 rows are displayed.
+```
 
-</details>
+## Approach & Key Insights
+
+`df.head(3)` returns the first three rows.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(N)`
+- **Space Complexity:** `O(N)`
+
+## Solution
+
+The complete Python/Pandas solution is available in [`2879-display-the-first-three-rows.py`](./2879-display-the-first-three-rows.py).
+
+```python
+import pandas as pd
+
+def selectFirstRows(employees: pd.DataFrame) -> pd.DataFrame:
+    return employees.head(3)
+```

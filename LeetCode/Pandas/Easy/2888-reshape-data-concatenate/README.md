@@ -3,16 +3,14 @@
 - **Platform:** LeetCode
 - **Difficulty:** Easy
 - **Language:** Pandas
+- **Category:** Pandas
 - **Status:** Accepted
 - **Original Problem:** [https://leetcode.com/problems/reshape-data-concatenate](https://leetcode.com/problems/reshape-data-concatenate)
 
 ## Problem Statement
 
-<details>
-<summary>Ver enunciado completo</summary>
-
-<pre>
-DataFrame <code>df1</code>
+```text
+DataFrame df1
 +-------------+--------+
 | Column Name | Type   |
 +-------------+--------+
@@ -21,7 +19,7 @@ DataFrame <code>df1</code>
 | age         | int    |
 +-------------+--------+
 
-DataFrame <code>df2</code>
+DataFrame df2
 +-------------+--------+
 | Column Name | Type   |
 +-------------+--------+
@@ -29,19 +27,17 @@ DataFrame <code>df2</code>
 | name        | object |
 | age         | int    |
 +-------------+--------+
+```
 
-</pre>
+Write a solution to concatenate these two DataFrames **vertically** into one DataFrame.
 
-<p>Write a solution to concatenate these two DataFrames <strong>vertically</strong> into one DataFrame.</p>
+The result format is in the following example.
 
-<p>The result format is in the following example.</p>
+Example 1:
 
-<p>&nbsp;</p>
-<p><strong class="example">Example 1:</strong></p>
-
-<pre>
-<strong>Input:
-df1</strong>
+```text
+Input:
+df1
 +------------+---------+-----+
 | student_id | name    | age |
 +------------+---------+-----+
@@ -50,14 +46,14 @@ df1</strong>
 | 3          | Taylor  | 15  |
 | 4          | Georgia | 17  |
 +------------+---------+-----+
-<strong>df2
-</strong>+------------+------+-----+
+df2
++------------+------+-----+
 | student_id | name | age |
 +------------+------+-----+
 | 5          | Leo  | 7   |
 | 6          | Alex | 7   |
 +------------+------+-----+
-<strong>Output:</strong>
+Output:
 +------------+---------+-----+
 | student_id | name    | age |
 +------------+---------+-----+
@@ -68,7 +64,26 @@ df1</strong>
 | 5          | Leo     | 7   |
 | 6          | Alex    | 7   |
 +------------+---------+-----+
-<strong>Explanation:
-</strong>The two DataFramess are stacked vertically, and their rows are combined.</pre>
+Explanation:
+The two DataFramess are stacked vertically, and their rows are combined.
+```
 
-</details>
+## Approach & Key Insights
+
+`pd.concat([df1, df2])` stacks the two DataFrames vertically.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(N)`
+- **Space Complexity:** `O(N)`
+
+## Solution
+
+The complete Python/Pandas solution is available in [`2888-reshape-data-concatenate.py`](./2888-reshape-data-concatenate.py).
+
+```python
+import pandas as pd
+
+def concatenateTables(df1: pd.DataFrame, df2: pd.DataFrame) -> pd.DataFrame:
+    return pd.concat([df1, df2])
+```

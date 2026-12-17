@@ -3,35 +3,32 @@
 - **Platform:** LeetCode
 - **Difficulty:** Easy
 - **Language:** Pandas
+- **Category:** Pandas
 - **Status:** Accepted
 - **Original Problem:** [https://leetcode.com/problems/create-a-new-column/?envType=study-plan-v2&envId=introduction-to-pandas&lang=pythondata](https://leetcode.com/problems/create-a-new-column/?envType=study-plan-v2&envId=introduction-to-pandas&lang=pythondata)
 
 ## Problem Statement
 
-<details>
-<summary>Ver enunciado completo</summary>
-
-<pre>
-DataFrame <code>employees</code>
+```text
+DataFrame employees
 +-------------+--------+
 | Column Name | Type.  |
 +-------------+--------+
 | name        | object |
 | salary      | int.   |
 +-------------+--------+
-</pre>
+```
 
-<p>A&nbsp;company plans to provide its employees with a bonus.</p>
+A company plans to provide its employees with a bonus.
 
-<p>Write a solution to create a new column name <code>bonus</code> that contains the <strong>doubled values</strong> of the <code>salary</code> column.</p>
+Write a solution to create a new column name `bonus` that contains the **doubled values** of the `salary` column.
 
-<p>The result format is in the following example.</p>
+The result format is in the following example.
 
-<p>&nbsp;</p>
-<p><strong class="example">Example 1:</strong></p>
+Example 1:
 
-<pre>
-<strong>Input:</strong>
+```text
+Input:
 DataFrame employees
 +---------+--------+
 | name    | salary |
@@ -43,7 +40,7 @@ DataFrame employees
 | Finn    | 74576  |
 | Thomas  | 24433  |
 +---------+--------+
-<strong>Output:</strong>
+Output:
 +---------+--------+--------+
 | name    | salary | bonus  |
 +---------+--------+--------+
@@ -54,7 +51,27 @@ DataFrame employees
 | Finn    | 74576  | 149152 |
 | Thomas  | 24433  | 48866  |
 +---------+--------+--------+
-<strong>Explanation:</strong> 
-A new column bonus is created by doubling the value in the column salary.</pre>
+Explanation:
+A new column bonus is created by doubling the value in the column salary.
+```
 
-</details>
+## Approach & Key Insights
+
+Assign a new column with `df['bonus'] = df['salary'] * 2`.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(N)`
+- **Space Complexity:** `O(N)`
+
+## Solution
+
+The complete Python/Pandas solution is available in [`2881-create-a-new-column.py`](./2881-create-a-new-column.py).
+
+```python
+import pandas as pd
+
+def createBonusColumn(employees: pd.DataFrame) -> pd.DataFrame:
+    employees["bonus"] = employees["salary"] * 2
+    return employees
+```

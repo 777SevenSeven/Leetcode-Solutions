@@ -3,16 +3,14 @@
 - **Platform:** LeetCode
 - **Difficulty:** Easy
 - **Language:** Pandas
+- **Category:** Pandas
 - **Status:** Accepted
 - **Original Problem:** [https://leetcode.com/problems/reshape-data-melt](https://leetcode.com/problems/reshape-data-melt)
 
 ## Problem Statement
 
-<details>
-<summary>Ver enunciado completo</summary>
-
-<pre>
-DataFrame <code>report</code>
+```text
+DataFrame report
 +-------------+--------+
 | Column Name | Type   |
 +-------------+--------+
@@ -22,24 +20,23 @@ DataFrame <code>report</code>
 | quarter_3   | int    |
 | quarter_4   | int    |
 +-------------+--------+
-</pre>
+```
 
-<p>Write a solution to <strong>reshape</strong> the data so that each row represents sales data for a product in a specific quarter.</p>
+Write a solution to **reshape** the data so that each row represents sales data for a product in a specific quarter.
 
-<p>The result format is in the following example.</p>
+The result format is in the following example.
 
-<p>&nbsp;</p>
-<p><strong class="example">Example 1:</strong></p>
+Example 1:
 
-<pre>
-<strong>Input:
-</strong>+-------------+-----------+-----------+-----------+-----------+
+```text
+Input:
++-------------+-----------+-----------+-----------+-----------+
 | product     | quarter_1 | quarter_2 | quarter_3 | quarter_4 |
 +-------------+-----------+-----------+-----------+-----------+
 | Umbrella    | 417       | 224       | 379       | 611       |
 | SleepingBag | 800       | 936       | 93        | 875       |
 +-------------+-----------+-----------+-----------+-----------+
-<strong>Output:</strong>
+Output:
 +-------------+-----------+-------+
 | product     | quarter   | sales |
 +-------------+-----------+-------+
@@ -52,8 +49,30 @@ DataFrame <code>report</code>
 | Umbrella    | quarter_4 | 611   |
 | SleepingBag | quarter_4 | 875   |
 +-------------+-----------+-------+
-<strong>Explanation:</strong>
+Explanation:
 The DataFrame is reshaped from wide to long format. Each row represents the sales of a product in a quarter.
-</pre>
+```
 
-</details>
+## Approach & Key Insights
+
+`df.melt(id_vars='product', var_name='quarter', value_name='sales')` reshapes wide to long.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(N)`
+- **Space Complexity:** `O(N)`
+
+## Solution
+
+The complete Python/Pandas solution is available in [`2890-reshape-data-melt.py`](./2890-reshape-data-melt.py).
+
+```python
+import pandas as pd
+
+def meltTable(report: pd.DataFrame) -> pd.DataFrame:
+    return report.melt(
+        id_vars="product",
+        var_name="quarter",
+        value_name="sales"
+    )
+```

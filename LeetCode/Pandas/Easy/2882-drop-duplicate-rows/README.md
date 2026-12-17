@@ -3,15 +3,13 @@
 - **Platform:** LeetCode
 - **Difficulty:** Easy
 - **Language:** Pandas
+- **Category:** Pandas
 - **Status:** Accepted
 - **Original Problem:** [https://leetcode.com/problems/drop-duplicate-rows](https://leetcode.com/problems/drop-duplicate-rows)
 
 ## Problem Statement
 
-<details>
-<summary>Ver enunciado completo</summary>
-
-<pre>
+```text
 DataFrame customers
 +-------------+--------+
 | Column Name | Type   |
@@ -20,18 +18,17 @@ DataFrame customers
 | name        | object |
 | email       | object |
 +-------------+--------+
-</pre>
+```
 
-<p>There are some duplicate rows in the DataFrame based on the <code>email</code> column.</p>
+There are some duplicate rows in the DataFrame based on the `email` column.
 
-<p>Write a solution to remove these duplicate rows and keep only the <strong>first</strong> occurrence.</p>
+Write a solution to remove these duplicate rows and keep only the **first** occurrence.
 
-<p>The result format is in the following example.</p>
+The result format is in the following example.
 
-<p>&nbsp;</p>
-<pre>
-<strong class="example">Example 1:</strong>
-<strong>Input:</strong>
+```text
+Example 1:
+Input:
 +-------------+---------+---------------------+
 | customer_id | name    | email               |
 +-------------+---------+---------------------+
@@ -42,7 +39,7 @@ DataFrame customers
 | 5           | Finn    | john@example.com    |
 | 6           | Violet  | alice@example.com   |
 +-------------+---------+---------------------+
-<strong>Output: </strong> 
+Output:
 +-------------+---------+---------------------+
 | customer_id | name    | email               |
 +-------------+---------+---------------------+
@@ -52,8 +49,26 @@ DataFrame customers
 | 4           | Alice   | john@example.com    |
 | 6           | Violet  | alice@example.com   |
 +-------------+---------+---------------------+
-<strong>Explanation:</strong>
+Explanation:
 Alic (customer_id = 4) and Finn (customer_id = 5) both use john@example.com, so only the first occurrence of this email is retained.
-</pre>
+```
 
-</details>
+## Approach & Key Insights
+
+`df.drop_duplicates(subset='email')` keeps the first row per email.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(N)`
+- **Space Complexity:** `O(N)`
+
+## Solution
+
+The complete Python/Pandas solution is available in [`2882-drop-duplicate-rows.py`](./2882-drop-duplicate-rows.py).
+
+```python
+import pandas as pd
+
+def dropDuplicateEmails(customers: pd.DataFrame) -> pd.DataFrame:
+    return customers.drop_duplicates(subset="email")
+```

@@ -23,6 +23,30 @@
     "readme_path": "LeetCode/SQL/Medium/0176-second-highest-salary/README.md"
   },
   {
+    "id": "0178",
+    "title": "Rank Scores",
+    "slug": "rank-scores",
+    "folder": "0178-rank-scores",
+    "difficulty": "Medium",
+    "platform": "LeetCode",
+    "language": "MySQL",
+    "category": "Advanced Select and Joins",
+    "tags": [
+      "window-functions",
+      "dense-rank",
+      "sql"
+    ],
+    "url": "https://leetcode.com/problems/rank-scores",
+    "status": "Accepted",
+    "time_complexity": "O(N log N)",
+    "space_complexity": "O(N)",
+    "approach": "`DENSE_RANK() OVER (ORDER BY score DESC)` assigns competition ranking without gaps; outer `ORDER BY score DESC` controls output order.",
+    "solution_path": "LeetCode/SQL/Medium/0178-rank-scores/0178-rank-scores.sql",
+    "readme_path": "LeetCode/SQL/Medium/0178-rank-scores/README.md",
+    "time": "O(N log N)",
+    "space": "O(N)"
+  },
+  {
     "id": "0180",
     "title": "Consecutive Numbers",
     "slug": "consecutive-numbers",
@@ -45,6 +69,30 @@
     "approach": "Join three consecutive rows (`l1.id = l2.id - 1 AND l2.id = l3.id - 1`) verifying `l1.num = l2.num AND l2.num = l3.num` with `DISTINCT`.",
     "solution_path": "LeetCode/SQL/Medium/0180-consecutive-numbers/0180-consecutive-numbers.sql",
     "readme_path": "LeetCode/SQL/Medium/0180-consecutive-numbers/README.md"
+  },
+  {
+    "id": "0181",
+    "title": "Employees Earning More Than Their Managers",
+    "slug": "employees-earning-more-than-their-managers",
+    "folder": "0181-employees-earning-more-than-their-managers",
+    "difficulty": "Easy",
+    "platform": "LeetCode",
+    "language": "MySQL",
+    "category": "Basic Joins",
+    "tags": [
+      "join",
+      "self-join",
+      "sql"
+    ],
+    "url": "https://leetcode.com/problems/employees-earning-more-than-their-managers",
+    "status": "Accepted",
+    "time_complexity": "O(N)",
+    "space_complexity": "O(N)",
+    "approach": "Self-join `Employee e JOIN Employee m ON e.managerId = m.id`, keeping rows where `e.salary > m.salary`.",
+    "solution_path": "LeetCode/SQL/Easy/0181-employees-earning-more-than-their-managers/0181-employees-earning-more-than-their-managers.sql",
+    "readme_path": "LeetCode/SQL/Easy/0181-employees-earning-more-than-their-managers/README.md",
+    "time": "O(N)",
+    "space": "O(N)"
   },
   {
     "id": "0185",
@@ -231,6 +279,31 @@
     "readme_path": "LeetCode/SQL/Medium/0585-investments-in-2016/README.md"
   },
   {
+    "id": "0586",
+    "title": "Customer Placing the Largest Number of Orders",
+    "slug": "customer-placing-the-largest-number-of-orders",
+    "folder": "0586-customer-placing-the-largest-number-of-orders",
+    "difficulty": "Easy",
+    "platform": "LeetCode",
+    "language": "MySQL",
+    "category": "Sorting and Grouping",
+    "tags": [
+      "group-by",
+      "having",
+      "subquery",
+      "sql"
+    ],
+    "url": "https://leetcode.com/problems/customer-placing-the-largest-number-of-orders",
+    "status": "Accepted",
+    "time_complexity": "O(N log N)",
+    "space_complexity": "O(N)",
+    "approach": "`GROUP BY customer_number` with `HAVING COUNT(*)` equal to the max per-customer count from a grouped subquery.",
+    "solution_path": "LeetCode/SQL/Easy/0586-customer-placing-the-largest-number-of-orders/0586-customer-placing-the-largest-number-of-orders.sql",
+    "readme_path": "LeetCode/SQL/Easy/0586-customer-placing-the-largest-number-of-orders/README.md",
+    "time": "O(N log N)",
+    "space": "O(N)"
+  },
+  {
     "id": "0595",
     "title": "Big Countries",
     "slug": "big-countries",
@@ -298,6 +371,30 @@
     "approach": "Combine `requester_id` and `accepter_id` using `UNION ALL`, group by ID, order by total count descending, and extract the top friend using `LIMIT 1`.",
     "solution_path": "LeetCode/SQL/Medium/0602-friend-requests-ii-who-has-the-most-friends/0602-friend-requests-ii-who-has-the-most-friends.sql",
     "readme_path": "LeetCode/SQL/Medium/0602-friend-requests-ii-who-has-the-most-friends/README.md"
+  },
+  {
+    "id": "0608",
+    "title": "Tree Node",
+    "slug": "tree-node",
+    "folder": "0608-tree-node",
+    "difficulty": "Medium",
+    "platform": "LeetCode",
+    "language": "MySQL",
+    "category": "Subqueries",
+    "tags": [
+      "case-when",
+      "subquery",
+      "sql"
+    ],
+    "url": "https://leetcode.com/problems/tree-node",
+    "status": "Accepted",
+    "time_complexity": "O(N)",
+    "space_complexity": "O(N)",
+    "approach": "`CASE` returns `Root` when `p_id IS NULL`, `Inner` when the id appears in the set of parent ids, `Leaf` otherwise.",
+    "solution_path": "LeetCode/SQL/Medium/0608-tree-node/0608-tree-node.sql",
+    "readme_path": "LeetCode/SQL/Medium/0608-tree-node/README.md",
+    "time": "O(N)",
+    "space": "O(N)"
   },
   {
     "id": "0610",
@@ -491,7 +588,7 @@
     "difficulty": "Easy",
     "platform": "LeetCode",
     "language": "MySQL",
-    "category": "Basic Aggregate Functions",
+    "category": "Sorting and Grouping",
     "tags": [
       "aggregation",
       "distinct",
@@ -551,6 +648,30 @@
     "approach": "Union products with price updates on/before target date (picking the latest change via subquery) with products updated only after that date (assigned default price 10).",
     "solution_path": "LeetCode/SQL/Medium/1164-product-price-at-a-given-date/1164-product-price-at-a-given-date.sql",
     "readme_path": "LeetCode/SQL/Medium/1164-product-price-at-a-given-date/README.md"
+  },
+  {
+    "id": "1174",
+    "title": "Immediate Food Delivery II",
+    "slug": "immediate-food-delivery-ii",
+    "folder": "1174-immediate-food-delivery-ii",
+    "difficulty": "Medium",
+    "platform": "LeetCode",
+    "language": "MySQL",
+    "category": "Basic Aggregate Functions",
+    "tags": [
+      "group-by",
+      "min",
+      "avg",
+      "round",
+      "sql-50"
+    ],
+    "url": "https://leetcode.com/problems/immediate-food-delivery-ii",
+    "status": "Accepted",
+    "time_complexity": "O(N log N)",
+    "space_complexity": "O(N)",
+    "approach": "Isolate each customer's first order with `MIN(order_date)` per `customer_id`, then average the boolean `order_date = customer_pref_delivery_date` and round to 2 decimals.",
+    "solution_path": "LeetCode/SQL/Medium/1174-immediate-food-delivery-ii/1174-immediate-food-delivery-ii.sql",
+    "readme_path": "LeetCode/SQL/Medium/1174-immediate-food-delivery-ii/README.md"
   },
   {
     "id": "1193",
@@ -782,6 +903,30 @@
     "approach": "Aggregate daily sales with `COUNT(DISTINCT product)` and concatenate unique product names alphabetically using `GROUP_CONCAT(DISTINCT product ORDER BY product SEPARATOR \",\")`.",
     "solution_path": "LeetCode/SQL/Easy/1484-group-sold-products-by-the-date/1484-group-sold-products-by-the-date.sql",
     "readme_path": "LeetCode/SQL/Easy/1484-group-sold-products-by-the-date/README.md"
+  },
+  {
+    "id": "1502",
+    "title": "Can Make Arithmetic Progression From Sequence",
+    "slug": "can-make-arithmetic-progression-from-sequence",
+    "folder": "1502-can-make-arithmetic-progression-from-sequence",
+    "difficulty": "Easy",
+    "platform": "LeetCode",
+    "language": "C++",
+    "category": "Sorting",
+    "tags": [
+      "cpp",
+      "sorting",
+      "two-pointers"
+    ],
+    "url": "https://leetcode.com/problems/can-make-arithmetic-progression-from-sequence",
+    "status": "Accepted",
+    "time_complexity": "O(N log N)",
+    "space_complexity": "O(1)",
+    "approach": "Sort the array, then verify in one pass that every adjacent difference is equal.",
+    "solution_path": "LeetCode/CPP/Easy/1502-can-make-arithmetic-progression-from-sequence/1502-can-make-arithmetic-progression-from-sequence.cpp",
+    "readme_path": "LeetCode/CPP/Easy/1502-can-make-arithmetic-progression-from-sequence/README.md",
+    "time": "O(N log N)",
+    "space": "O(1)"
   },
   {
     "id": "1517",
@@ -1129,96 +1274,6 @@
     "readme_path": "LeetCode/SQL/Easy/2356-number-of-unique-subjects-taught-by-each-teacher/README.md"
   },
   {
-    "id": "0178",
-    "title": "Rank Scores",
-    "slug": "rank-scores",
-    "folder": "0178-rank-scores",
-    "difficulty": "Medium",
-    "platform": "LeetCode",
-    "language": "MySQL",
-    "category": "",
-    "tags": [],
-    "url": "https://leetcode.com/problems/rank-scores",
-    "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
-    "solution_path": "LeetCode/SQL/Medium/0178-rank-scores/0178-rank-scores.sql",
-    "readme_path": "LeetCode/SQL/Medium/0178-rank-scores/README.md"
-  },
-  {
-    "id": "0181",
-    "title": "Employees Earning More Than Their Managers",
-    "slug": "employees-earning-more-than-their-managers",
-    "folder": "0181-employees-earning-more-than-their-managers",
-    "difficulty": "Easy",
-    "platform": "LeetCode",
-    "language": "MySQL",
-    "category": "",
-    "tags": [],
-    "url": "https://leetcode.com/problems/employees-earning-more-than-their-managers",
-    "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
-    "solution_path": "LeetCode/SQL/Easy/0181-employees-earning-more-than-their-managers/0181-employees-earning-more-than-their-managers.sql",
-    "readme_path": "LeetCode/SQL/Easy/0181-employees-earning-more-than-their-managers/README.md"
-  },
-  {
-    "id": "0586",
-    "title": "Customer Placing the Largest Number of Orders",
-    "slug": "customer-placing-the-largest-number-of-orders",
-    "folder": "0586-customer-placing-the-largest-number-of-orders",
-    "difficulty": "Easy",
-    "platform": "LeetCode",
-    "language": "MySQL",
-    "category": "",
-    "tags": [],
-    "url": "https://leetcode.com/problems/customer-placing-the-largest-number-of-orders",
-    "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
-    "solution_path": "LeetCode/SQL/Easy/0586-customer-placing-the-largest-number-of-orders/0586-customer-placing-the-largest-number-of-orders.sql",
-    "readme_path": "LeetCode/SQL/Easy/0586-customer-placing-the-largest-number-of-orders/README.md"
-  },
-  {
-    "id": "0608",
-    "title": "Tree Node",
-    "slug": "tree-node",
-    "folder": "0608-tree-node",
-    "difficulty": "Medium",
-    "platform": "LeetCode",
-    "language": "MySQL",
-    "category": "",
-    "tags": [],
-    "url": "https://leetcode.com/problems/tree-node",
-    "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
-    "solution_path": "LeetCode/SQL/Medium/0608-tree-node/0608-tree-node.sql",
-    "readme_path": "LeetCode/SQL/Medium/0608-tree-node/README.md"
-  },
-  {
-    "id": "1502",
-    "title": "Can Make Arithmetic Progression From Sequence",
-    "slug": "can-make-arithmetic-progression-from-sequence",
-    "folder": "1502-can-make-arithmetic-progression-from-sequence",
-    "difficulty": "Easy",
-    "platform": "LeetCode",
-    "language": "C++",
-    "category": "CPP",
-    "tags": [],
-    "url": "https://leetcode.com/problems/can-make-arithmetic-progression-from-sequence",
-    "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
-    "solution_path": "LeetCode/CPP/Easy/1502-can-make-arithmetic-progression-from-sequence/1502-can-make-arithmetic-progression-from-sequence.cpp",
-    "readme_path": "LeetCode/CPP/Easy/1502-can-make-arithmetic-progression-from-sequence/README.md"
-  },
-  {
     "id": "2877",
     "title": "Create a DataFrame from List",
     "slug": "create-a-dataframe-from-list",
@@ -1227,12 +1282,15 @@
     "platform": "LeetCode",
     "language": "Pandas",
     "category": "Pandas",
-    "tags": [],
+    "tags": [
+      "pandas",
+      "dataframe"
+    ],
     "url": "https://leetcode.com/problems/create-a-dataframe-from-list",
     "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
+    "time_complexity": "O(N)",
+    "space_complexity": "O(N)",
+    "approach": "Build the DataFrame directly from the nested list with explicit `columns=['student_id', 'age']`.",
     "solution_path": "LeetCode/Pandas/Easy/2877-create-a-dataframe-from-list/2877-create-a-dataframe-from-list.py",
     "readme_path": "LeetCode/Pandas/Easy/2877-create-a-dataframe-from-list/README.md"
   },
@@ -1245,12 +1303,15 @@
     "platform": "LeetCode",
     "language": "Pandas",
     "category": "Pandas",
-    "tags": [],
+    "tags": [
+      "pandas",
+      "dataframe"
+    ],
     "url": "https://leetcode.com/problems/get-the-size-of-a-dataframe",
     "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
+    "time_complexity": "O(N)",
+    "space_complexity": "O(N)",
+    "approach": "Return `list(df.shape)` — the `(rows, columns)` tuple as a two-element list.",
     "solution_path": "LeetCode/Pandas/Easy/2878-get-the-size-of-a-dataframe/2878-get-the-size-of-a-dataframe.py",
     "readme_path": "LeetCode/Pandas/Easy/2878-get-the-size-of-a-dataframe/README.md"
   },
@@ -1263,12 +1324,15 @@
     "platform": "LeetCode",
     "language": "Pandas",
     "category": "Pandas",
-    "tags": [],
+    "tags": [
+      "pandas",
+      "dataframe"
+    ],
     "url": "https://leetcode.com/problems/display-the-first-three-rows",
     "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
+    "time_complexity": "O(N)",
+    "space_complexity": "O(N)",
+    "approach": "`df.head(3)` returns the first three rows.",
     "solution_path": "LeetCode/Pandas/Easy/2879-display-the-first-three-rows/2879-display-the-first-three-rows.py",
     "readme_path": "LeetCode/Pandas/Easy/2879-display-the-first-three-rows/README.md"
   },
@@ -1281,12 +1345,15 @@
     "platform": "LeetCode",
     "language": "Pandas",
     "category": "Pandas",
-    "tags": [],
+    "tags": [
+      "pandas",
+      "dataframe"
+    ],
     "url": "https://leetcode.com/problems/select-data",
     "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
+    "time_complexity": "O(N)",
+    "space_complexity": "O(N)",
+    "approach": "Boolean filter `df[df['student_id'] == 101]` followed by column selection `['name', 'age']`.",
     "solution_path": "LeetCode/Pandas/Easy/2880-select-data/2880-select-data.py",
     "readme_path": "LeetCode/Pandas/Easy/2880-select-data/README.md"
   },
@@ -1299,12 +1366,15 @@
     "platform": "LeetCode",
     "language": "Pandas",
     "category": "Pandas",
-    "tags": [],
+    "tags": [
+      "pandas",
+      "dataframe"
+    ],
     "url": "https://leetcode.com/problems/create-a-new-column/?envType=study-plan-v2&envId=introduction-to-pandas&lang=pythondata",
     "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
+    "time_complexity": "O(N)",
+    "space_complexity": "O(N)",
+    "approach": "Assign a new column with `df['bonus'] = df['salary'] * 2`.",
     "solution_path": "LeetCode/Pandas/Easy/2881-create-a-new-column/2881-create-a-new-column.py",
     "readme_path": "LeetCode/Pandas/Easy/2881-create-a-new-column/README.md"
   },
@@ -1317,12 +1387,15 @@
     "platform": "LeetCode",
     "language": "Pandas",
     "category": "Pandas",
-    "tags": [],
+    "tags": [
+      "pandas",
+      "dataframe"
+    ],
     "url": "https://leetcode.com/problems/drop-duplicate-rows",
     "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
+    "time_complexity": "O(N)",
+    "space_complexity": "O(N)",
+    "approach": "`df.drop_duplicates(subset='email')` keeps the first row per email.",
     "solution_path": "LeetCode/Pandas/Easy/2882-drop-duplicate-rows/2882-drop-duplicate-rows.py",
     "readme_path": "LeetCode/Pandas/Easy/2882-drop-duplicate-rows/README.md"
   },
@@ -1335,12 +1408,15 @@
     "platform": "LeetCode",
     "language": "Pandas",
     "category": "Pandas",
-    "tags": [],
+    "tags": [
+      "pandas",
+      "dataframe"
+    ],
     "url": "https://leetcode.com/problems/drop-missing-data",
     "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
+    "time_complexity": "O(N)",
+    "space_complexity": "O(N)",
+    "approach": "`df.dropna(subset=['name'])` removes rows where `name` is missing.",
     "solution_path": "LeetCode/Pandas/Easy/2883-drop-missing-data/2883-drop-missing-data.py",
     "readme_path": "LeetCode/Pandas/Easy/2883-drop-missing-data/README.md"
   },
@@ -1353,12 +1429,15 @@
     "platform": "LeetCode",
     "language": "Pandas",
     "category": "Pandas",
-    "tags": [],
+    "tags": [
+      "pandas",
+      "dataframe"
+    ],
     "url": "https://leetcode.com/problems/modify-columns",
     "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
+    "time_complexity": "O(N)",
+    "space_complexity": "O(N)",
+    "approach": "In-place column update `df['salary'] *= 2` doubles every salary.",
     "solution_path": "LeetCode/Pandas/Easy/2884-modify-columns/2884-modify-columns.py",
     "readme_path": "LeetCode/Pandas/Easy/2884-modify-columns/README.md"
   },
@@ -1371,12 +1450,15 @@
     "platform": "LeetCode",
     "language": "Pandas",
     "category": "Pandas",
-    "tags": [],
+    "tags": [
+      "pandas",
+      "dataframe"
+    ],
     "url": "https://leetcode.com/problems/rename-columns",
     "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
+    "time_complexity": "O(N)",
+    "space_complexity": "O(N)",
+    "approach": "`df.rename(columns={...})` with a mapper dict covering all four columns.",
     "solution_path": "LeetCode/Pandas/Easy/2885-rename-columns/2885-rename-columns.py",
     "readme_path": "LeetCode/Pandas/Easy/2885-rename-columns/README.md"
   },
@@ -1389,12 +1471,15 @@
     "platform": "LeetCode",
     "language": "Pandas",
     "category": "Pandas",
-    "tags": [],
+    "tags": [
+      "pandas",
+      "dataframe"
+    ],
     "url": "https://leetcode.com/problems/change-data-type",
     "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
+    "time_complexity": "O(N)",
+    "space_complexity": "O(N)",
+    "approach": "`df['grade'].astype(int)` converts the column to `int` dtype.",
     "solution_path": "LeetCode/Pandas/Easy/2886-change-data-type/2886-change-data-type.py",
     "readme_path": "LeetCode/Pandas/Easy/2886-change-data-type/README.md"
   },
@@ -1407,12 +1492,15 @@
     "platform": "LeetCode",
     "language": "Pandas",
     "category": "Pandas",
-    "tags": [],
+    "tags": [
+      "pandas",
+      "dataframe"
+    ],
     "url": "https://leetcode.com/problems/fill-missing-data",
     "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
+    "time_complexity": "O(N)",
+    "space_complexity": "O(N)",
+    "approach": "`df['quantity'].fillna(0)` replaces missing quantities with `0`.",
     "solution_path": "LeetCode/Pandas/Easy/2887-fill-missing-data/2887-fill-missing-data.py",
     "readme_path": "LeetCode/Pandas/Easy/2887-fill-missing-data/README.md"
   },
@@ -1425,12 +1513,15 @@
     "platform": "LeetCode",
     "language": "Pandas",
     "category": "Pandas",
-    "tags": [],
+    "tags": [
+      "pandas",
+      "dataframe"
+    ],
     "url": "https://leetcode.com/problems/reshape-data-concatenate",
     "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
+    "time_complexity": "O(N)",
+    "space_complexity": "O(N)",
+    "approach": "`pd.concat([df1, df2])` stacks the two DataFrames vertically.",
     "solution_path": "LeetCode/Pandas/Easy/2888-reshape-data-concatenate/2888-reshape-data-concatenate.py",
     "readme_path": "LeetCode/Pandas/Easy/2888-reshape-data-concatenate/README.md"
   },
@@ -1443,12 +1534,15 @@
     "platform": "LeetCode",
     "language": "Pandas",
     "category": "Pandas",
-    "tags": [],
+    "tags": [
+      "pandas",
+      "dataframe"
+    ],
     "url": "https://leetcode.com/problems/reshape-data-pivot",
     "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
+    "time_complexity": "O(N)",
+    "space_complexity": "O(N)",
+    "approach": "`df.pivot(index='month', columns='city', values='temperature')` reshapes long to wide.",
     "solution_path": "LeetCode/Pandas/Easy/2889-reshape-data-pivot/2889-reshape-data-pivot.py",
     "readme_path": "LeetCode/Pandas/Easy/2889-reshape-data-pivot/README.md"
   },
@@ -1461,12 +1555,15 @@
     "platform": "LeetCode",
     "language": "Pandas",
     "category": "Pandas",
-    "tags": [],
+    "tags": [
+      "pandas",
+      "dataframe"
+    ],
     "url": "https://leetcode.com/problems/reshape-data-melt",
     "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
+    "time_complexity": "O(N)",
+    "space_complexity": "O(N)",
+    "approach": "`df.melt(id_vars='product', var_name='quarter', value_name='sales')` reshapes wide to long.",
     "solution_path": "LeetCode/Pandas/Easy/2890-reshape-data-melt/2890-reshape-data-melt.py",
     "readme_path": "LeetCode/Pandas/Easy/2890-reshape-data-melt/README.md"
   },
@@ -1479,12 +1576,15 @@
     "platform": "LeetCode",
     "language": "Pandas",
     "category": "Pandas",
-    "tags": [],
+    "tags": [
+      "pandas",
+      "dataframe"
+    ],
     "url": "https://leetcode.com/problems/method-chaining",
     "status": "Accepted",
-    "time_complexity": "",
-    "space_complexity": "",
-    "approach": "",
+    "time_complexity": "O(N)",
+    "space_complexity": "O(N)",
+    "approach": "Single chained expression: filter `weight > 100`, `sort_values` descending, select `name`.",
     "solution_path": "LeetCode/Pandas/Easy/2891-method-chaining/2891-method-chaining.py",
     "readme_path": "LeetCode/Pandas/Easy/2891-method-chaining/README.md"
   }

@@ -3,36 +3,33 @@
 - **Platform:** LeetCode
 - **Difficulty:** Easy
 - **Language:** Pandas
+- **Category:** Pandas
 - **Status:** Accepted
 - **Original Problem:** [https://leetcode.com/problems/modify-columns](https://leetcode.com/problems/modify-columns)
 
 ## Problem Statement
 
-<details>
-<summary>Ver enunciado completo</summary>
-
-<pre>
-DataFrame <code>employees</code>
+```text
+DataFrame employees
 +-------------+--------+
 | Column Name | Type   |
 +-------------+--------+
 | name        | object |
 | salary      | int    |
 +-------------+--------+
-</pre>
+```
 
-<p>A company intends to give its employees a pay rise.</p>
+A company intends to give its employees a pay rise.
 
-<p>Write a solution to <strong>modify</strong> the <code>salary</code> column by multiplying each salary by 2.</p>
+Write a solution to **modify** the `salary` column by multiplying each salary by 2.
 
-<p>The result format is in the following example.</p>
+The result format is in the following example.
 
-<p>&nbsp;</p>
-<p><strong class="example">Example 1:</strong></p>
+Example 1:
 
-<pre>
-<strong>Input:
-</strong>DataFrame employees
+```text
+Input:
+DataFrame employees
 +---------+--------+
 | name    | salary |
 +---------+--------+
@@ -41,8 +38,8 @@ DataFrame <code>employees</code>
 | Mia     | 62509  |
 | Ulysses | 54866  |
 +---------+--------+
-<strong>Output:
-</strong>+---------+--------+
+Output:
++---------+--------+
 | name    | salary |
 +---------+--------+
 | Jack    | 39332  |
@@ -50,7 +47,27 @@ DataFrame <code>employees</code>
 | Mia     | 125018 |
 | Ulysses | 109732 |
 +---------+--------+
-<strong>Explanation:
-</strong>Every salary has been doubled.</pre>
+Explanation:
+Every salary has been doubled.
+```
 
-</details>
+## Approach & Key Insights
+
+In-place column update `df['salary'] *= 2` doubles every salary.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(N)`
+- **Space Complexity:** `O(N)`
+
+## Solution
+
+The complete Python/Pandas solution is available in [`2884-modify-columns.py`](./2884-modify-columns.py).
+
+```python
+import pandas as pd
+
+def modifySalaryColumn(employees: pd.DataFrame) -> pd.DataFrame:
+    employees["salary"] *= 2
+    return employees
+```

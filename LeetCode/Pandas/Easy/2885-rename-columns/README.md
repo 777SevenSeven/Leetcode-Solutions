@@ -3,16 +3,14 @@
 - **Platform:** LeetCode
 - **Difficulty:** Easy
 - **Language:** Pandas
+- **Category:** Pandas
 - **Status:** Accepted
 - **Original Problem:** [https://leetcode.com/problems/rename-columns](https://leetcode.com/problems/rename-columns)
 
 ## Problem Statement
 
-<details>
-<summary>Ver enunciado completo</summary>
-
-<pre>
-DataFrame <code>students</code>
+```text
+DataFrame students
 +-------------+--------+
 | Column Name | Type   |
 +-------------+--------+
@@ -21,24 +19,21 @@ DataFrame <code>students</code>
 | last        | object |
 | age         | int    |
 +-------------+--------+
-</pre>
+```
 
-<p>Write a solution to rename the columns as follows:</p>
+Write a solution to rename the columns as follows:
 
-<ul>
-	<li><code>id</code> to <code>student_id</code></li>
-	<li><code>first</code> to <code>first_name</code></li>
-	<li><code>last</code> to <code>last_name</code></li>
-	<li><code>age</code> to <code>age_in_years</code></li>
-</ul>
+	`id` to `student_id`
+	`first` to `first_name`
+	`last` to `last_name`
+	`age` to `age_in_years`
 
-<p>The result format is in the following example.</p>
+The result format is in the following example.
 
-<p>&nbsp;</p>
-<pre>
-<strong class="example">Example 1:</strong>
-<strong>Input:
-</strong>+----+---------+----------+-----+
+```text
+Example 1:
+Input:
++----+---------+----------+-----+
 | id | first   | last     | age |
 +----+---------+----------+-----+
 | 1  | Mason   | King     | 6   |
@@ -47,7 +42,7 @@ DataFrame <code>students</code>
 | 4  | Georgia | Thompson | 18  |
 | 5  | Thomas  | Moore    | 10  |
 +----+---------+----------+-----+
-<strong>Output:</strong>
+Output:
 +------------+------------+-----------+--------------+
 | student_id | first_name | last_name | age_in_years |
 +------------+------------+-----------+--------------+
@@ -57,7 +52,31 @@ DataFrame <code>students</code>
 | 4          | Georgia    | Thompson  | 18           |
 | 5          | Thomas     | Moore     | 10           |
 +------------+------------+-----------+--------------+
-<strong>Explanation:</strong> 
-The column names are changed accordingly.</pre>
+Explanation:
+The column names are changed accordingly.
+```
 
-</details>
+## Approach & Key Insights
+
+`df.rename(columns={...})` with a mapper dict covering all four columns.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(N)`
+- **Space Complexity:** `O(N)`
+
+## Solution
+
+The complete Python/Pandas solution is available in [`2885-rename-columns.py`](./2885-rename-columns.py).
+
+```python
+import pandas as pd
+
+def renameColumns(students: pd.DataFrame) -> pd.DataFrame:
+    return students.rename(columns={
+        "id": "student_id",
+        "first": "first_name",
+        "last": "last_name",
+        "age": "age_in_years"
+    })
+```

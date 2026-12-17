@@ -2,18 +2,16 @@
 
 - **Platform:** LeetCode
 - **Difficulty:** Medium
-- **Language:** MySQL
+- **Language:** MySQL (SQL)
+- **Category:** Advanced Select and Joins
 - **Status:** Accepted
 - **Original Problem:** [https://leetcode.com/problems/rank-scores](https://leetcode.com/problems/rank-scores)
 
 ## Problem Statement
 
-<details>
-<summary>Ver enunciado completo</summary>
+Table: `Scores`
 
-<p>Table: <code>Scores</code></p>
-
-<pre>
+```text
 +-------------+---------+
 | Column Name | Type    |
 +-------------+---------+
@@ -22,27 +20,22 @@
 +-------------+---------+
 id is the primary key (column with unique values) for this table.
 Each row of this table contains the score of a game. Score is a floating point value with two decimal places.
-</pre>
+```
 
-<p>&nbsp;</p>
+Write a solution to find the rank of the scores. The ranking should be calculated according to the following rules:
 
-<p>Write a solution to find the rank of the scores. The ranking should be calculated according to the following rules:</p>
+	The scores should be ranked from the highest to the lowest.
+	If there is a tie between two scores, both should have the same ranking.
+	After a tie, the next ranking number should be the next consecutive integer value. In other words, there should be no holes between ranks.
 
-<ul>
-	<li>The scores should be ranked from the highest to the lowest.</li>
-	<li>If there is a tie between two scores, both should have the same ranking.</li>
-	<li>After a tie, the next ranking number should be the next consecutive integer value. In other words, there should be no holes between ranks.</li>
-</ul>
+Return the result table ordered by `score` in descending order.
 
-<p>Return the result table ordered by <code>score</code> in descending order.</p>
+The result format is in the following example.
 
-<p>The result format is in the following example.</p>
+Example 1:
 
-<p>&nbsp;</p>
-<p><strong class="example">Example 1:</strong></p>
-
-<pre>
-<strong>Input:</strong> 
+```text
+Input:
 Scores table:
 +----+-------+
 | id | score |
@@ -54,7 +47,7 @@ Scores table:
 | 5  | 4.00  |
 | 6  | 3.65  |
 +----+-------+
-<strong>Output:</strong> 
+Output:
 +-------+------+
 | score | rank |
 +-------+------+
@@ -65,6 +58,26 @@ Scores table:
 | 3.65  | 3    |
 | 3.50  | 4    |
 +-------+------+
-</pre>
+```
 
-</details>
+## Approach & Key Insights
+
+`DENSE_RANK() OVER (ORDER BY score DESC)` assigns competition ranking without gaps; outer `ORDER BY score DESC` controls output order.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(N log N)`
+- **Space Complexity:** `O(N)`
+
+## Solution
+
+The complete SQL query solution is available in [`0178-rank-scores.sql`](./0178-rank-scores.sql).
+
+```sql
+# Write your MySQL query statement below
+SELECT
+    score,
+    DENSE_RANK() OVER (ORDER BY score DESC) AS `rank`
+FROM Scores
+ORDER BY score DESC;
+```

@@ -3,16 +3,14 @@
 - **Platform:** LeetCode
 - **Difficulty:** Easy
 - **Language:** Pandas
+- **Category:** Pandas
 - **Status:** Accepted
 - **Original Problem:** [https://leetcode.com/problems/method-chaining](https://leetcode.com/problems/method-chaining)
 
 ## Problem Statement
 
-<details>
-<summary>Ver enunciado completo</summary>
-
-<pre>
-DataFrame <code>animals</code>
+```text
+DataFrame animals
 +-------------+--------+
 | Column Name | Type   |
 +-------------+--------+
@@ -21,19 +19,18 @@ DataFrame <code>animals</code>
 | age         | int    |
 | weight      | int    |
 +-------------+--------+
-</pre>
+```
 
-<p>Write a solution to list the names of animals that weigh <strong>strictly more than</strong> <code>100</code> kilograms.</p>
+Write a solution to list the names of animals that weigh **strictly more than** `100` kilograms.
 
-<p>Return the&nbsp;animals sorted by weight in <strong>descending order</strong>.</p>
+Return the animals sorted by weight in **descending order**.
 
-<p>The result format is in the following example.</p>
+The result format is in the following example.
 
-<p>&nbsp;</p>
-<p><strong>Example 1:</strong></p>
+**Example 1:**
 
-<pre>
-<strong>Input:</strong> 
+```text
+Input:
 DataFrame animals:
 +----------+---------+-----+--------+
 | name     | species | age | weight |
@@ -45,7 +42,7 @@ DataFrame animals:
 | Stefan   | Bear    | 100 | 50     |
 | Tommy    | Panda   | 26  | 349    |
 +----------+---------+-----+--------+
-<strong>Output:</strong> 
+Output:
 +----------+
 | name     |
 +----------+
@@ -54,14 +51,32 @@ DataFrame animals:
 | Tommy    |
 | Alex     |
 +----------+
-<strong>Explanation:</strong> 
+Explanation:
 All animals weighing more than 100 should be included in the results table.
-Tatiana&#39;s weight is 464, Jonathan&#39;s weight is 463, Tommy&#39;s weight is 349, and Alex&#39;s weight is 328.
-The results should be sorted in descending order of weight.</pre>
+Tatiana's weight is 464, Jonathan's weight is 463, Tommy's weight is 349, and Alex's weight is 328.
+The results should be sorted in descending order of weight.
+```
 
-<p>&nbsp;</p>
-<p>In Pandas, <strong>method chaining</strong> enables us to&nbsp;perform operations on a DataFrame without breaking up each operation into a separate line or creating multiple temporary variables.&nbsp;</p>
+In Pandas, **method chaining** enables us to perform operations on a DataFrame without breaking up each operation into a separate line or creating multiple temporary variables.
 
-<p>Can you complete this&nbsp;task in just <strong>one line </strong>of code using method chaining?</p>
+Can you complete this task in just **one line **of code using method chaining?
 
-</details>
+## Approach & Key Insights
+
+Single chained expression: filter `weight > 100`, `sort_values` descending, select `name`.
+
+## Complexity Analysis
+
+- **Time Complexity:** `O(N)`
+- **Space Complexity:** `O(N)`
+
+## Solution
+
+The complete Python/Pandas solution is available in [`2891-method-chaining.py`](./2891-method-chaining.py).
+
+```python
+import pandas as pd
+
+def findHeavyAnimals(animals: pd.DataFrame) -> pd.DataFrame:
+    return animals[animals["weight"] > 100].sort_values("weight", ascending=False)[["name"]]
+```

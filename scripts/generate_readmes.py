@@ -156,6 +156,8 @@ STR = {
         "index_sep": "|---:|---|---|---|---|---|---|---|",
         "docs_label": "README",
         "solutions_word": "solutions",
+        "chart_languages_alt": "Bar chart: accepted solutions per technology — SQL (MySQL) 54, Pandas 15, C++ 1",
+        "chart_difficulty_alt": "Bar chart: accepted solutions by difficulty — Easy 50, Medium 19, Hard 1",
     },
     "pt": {
         "author": "**André Queiroz** · Estudante de Engenharia de Computação na **UTFPR** · [🇺🇸 English version](README.md)",
@@ -241,6 +243,8 @@ STR = {
         "index_sep": "|---:|---|---|---|---|---|---|---|",
         "docs_label": "README",
         "solutions_word": "soluções",
+        "chart_languages_alt": "Gráfico de barras: soluções aceitas por tecnologia — SQL (MySQL) 54, Pandas 15, C++ 1",
+        "chart_difficulty_alt": "Gráfico de barras: soluções aceitas por dificuldade — Easy 50, Medium 19, Hard 1",
     },
 }
 
@@ -422,6 +426,8 @@ def render(lang: str, entries: list[dict]) -> str:
 
 {t['progress']}
 
+<p align="center"><img src="assets/charts/languages.svg" alt="{t['chart_languages_alt']}" width="680"></p>
+
 {t['progress_head']}
 {t['progress_sep']}
 {language_table}
@@ -429,6 +435,8 @@ def render(lang: str, entries: list[dict]) -> str:
 ---
 
 {t['difficulty']}
+
+<p align="center"><img src="assets/charts/difficulty.svg" alt="{t['chart_difficulty_alt']}" width="680"></p>
 
 {t['difficulty_head']}
 {t['difficulty_sep']}
@@ -471,11 +479,14 @@ def render(lang: str, entries: list[dict]) -> str:
 ```text
 LeetCode/<Language>/<Difficulty>/<NNNN-slug>/
 metadata/solutions.json
+assets/charts/
 docs/catalog.md
 docs/methodology.md
 docs/sql50.md
 scripts/generate_catalog.py
 scripts/generate_readmes.py
+scripts/generate_assets.py
+scripts/generate_solution_readmes.py
 ```
 
 ---
