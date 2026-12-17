@@ -10,10 +10,11 @@ Este é um catálogo pessoal de soluções aceitas no LeetCode. O foco é manter
 2. Adicione o arquivo de solução com o mesmo nome da pasta + extensão.
 3. Adicione um `README.md` na pasta com enunciado, link original, abordagem e complexidade.
 4. Registre a solução em `metadata/solutions.json`.
-5. Regenere o índice:
+5. Regenere o índice e os READMEs:
 
 ```bash
 python scripts/generate_catalog.py
+python scripts/generate_readmes.py
 ```
 
 ## Regras
@@ -21,10 +22,11 @@ python scripts/generate_catalog.py
 - Só entram soluções com status **Accepted** no LeetCode.
 - Não publique dados pessoais, tokens ou credenciais.
 - Mantenha `metadata/solutions.json` como fonte de verdade para o catálogo.
-- Não edite `docs/catalog.md` manualmente; ele é gerado.
+- Não edite `docs/catalog.md`, `README.md` ou `README.pt-BR.md` manualmente; eles são gerados.
 
 ## Validação local
 
 ```bash
 python scripts/generate_catalog.py --check
+python scripts/generate_readmes.py
 ```
